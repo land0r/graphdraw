@@ -2,7 +2,7 @@
 Contributors:      land0r
 Tags:              diagrams, mermaid, flowchart, chart, block
 Requires at least: 6.6
-Tested up to:      7.1
+Tested up to:      7.2
 Stable tag:        1.0.0
 Requires PHP:      7.4
 License:           GPL-3.0-or-later

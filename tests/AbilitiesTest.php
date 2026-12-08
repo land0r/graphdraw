@@ -79,9 +79,23 @@ class AbilitiesTest extends WP_UnitTestCase {
 			array(
 				'post_author'  => self::$users[ $role ],
 				'post_status'  => $status,
+				// serialize_block() writes the `-->` of the code as the editor
+				// does, `-->`: written as it is, it would end the
+				// block's comment, as it does in HTML (WordPress 7.2).
 				'post_content' => wp_slash(
 					"<!-- wp:paragraph -->\n<p>Intro</p>\n<!-- /wp:paragraph -->\n\n"
-					. '<!-- wp:graphdraw/diagram {"code":"graph TD\nA --> B","zoom":true} /-->'
+					. serialize_block(
+						array(
+							'blockName'    => 'graphdraw/diagram',
+							'attrs'        => array(
+								'code' => "graph TD\nA --> B",
+								'zoom' => true,
+							),
+							'innerBlocks'  => array(),
+							'innerHTML'    => '',
+							'innerContent' => array(),
+						)
+					)
 				),
 			)
 		);
